@@ -24,7 +24,8 @@
    License along with liblouis. If not, see <http://www.gnu.org/licenses/>.
 */
 
-/* Changed for Güven Braille Klavye (Liblouis 3.35.0):
+/* Changed for Güven Braille Klavye (Liblouis 3.40.0; the same changes carried over from
+   3.35.0 on 16 December 2026):
    3 September 2026: declares _lou_backTranslateWithContext, back-translation
    given the text before and after the cells, for Turkish Grade 2. */
 
@@ -40,6 +41,7 @@
 extern "C" {
 #endif /* __cplusplus */
 
+#include <stdbool.h>
 #include <stdio.h>
 #include "liblouis.h"
 
@@ -55,9 +57,11 @@ extern "C" {
 
 #ifdef _MSC_VER
 #define strcasecmp _stricmp
+#define strncasecmp _strnicmp
 #endif
 
 #define NUMVAR 50
+#define MAXVARVALUE 255
 #define EMPHMODECHARSSIZE 256
 #define NOEMPHCHARSSIZE 256
 #define LETSIGNSIZE 256
@@ -499,7 +503,6 @@ typedef enum {
 	alloc_typebuf,
 	alloc_wordBuffer,
 	alloc_emphasisBuffer,
-	alloc_destSpacing,
 	alloc_passbuf,
 	alloc_posMapping1,
 	alloc_posMapping2,
@@ -653,14 +656,6 @@ _lou_showDots(widechar const *dots, int length);
  */
 char *EXPORT_CALL
 _lou_showAttributes(TranslationTableCharacterAttributes a);
-
-/**
- * Return number of the opcode
- *
- * @param toFind the opcodes
- */
-TranslationTableOpcode EXPORT_CALL
-_lou_findOpcodeNumber(const char *tofind);
 
 /**
  * Return the name of the opcode associated with an opcode number

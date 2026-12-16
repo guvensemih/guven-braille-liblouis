@@ -1,4 +1,4 @@
-# Builds Liblouis 3.35.0, with the changes listed in README.md, as the shared
+# Builds Liblouis 3.40.0, with the changes listed in README.md, as the shared
 # library liblouis.so that Güven Braille Klavye loads. Build with the Android
 # NDK's ndk-build; the app's own JNI bridge links against this library.
 
