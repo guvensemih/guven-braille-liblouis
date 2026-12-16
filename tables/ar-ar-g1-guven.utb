@@ -1,0 +1,64 @@
+# Güven Arabic uncontracted (Grade 1) table
+#
+# The public Liblouis table ar-ar-g1.utb, followed by Güven's backward rules for shadda.
+# Arabic braille writes shadda (dot 6) before the letter it doubles (World Braille Usage,
+# 3rd edition, 2013, Arabic entry); print and Unicode write it after the letter. The
+# Liblouis table already moves shadda before the letter when translating to braille, but
+# marks those rules noback, so a cell typed in braille order came back on the previous
+# letter. The rules below are the same 36 letter pairs, backward only: shadda typed before
+# a letter is written after it; before the lam-alef cell it goes on the lam. Güven Braille Klavye, 8 December 2026 (PRODUCT_DECISIONS K-188).
+#
+# This file is free software under the GNU Lesser General Public License 2.1 or later,
+# like the tables it includes.
+#
+#+language: ar
+#+type: literary
+#+contraction: no
+#+grade: 1
+#+dots: 6
+#+direction: both
+
+include ar-ar-g1.utb
+
+nofor always ءّ 6-3
+nofor always آّ 6-345
+nofor always أّ 6-34
+nofor always ؤّ 6-1256
+nofor always إّ 6-46
+nofor always ئّ 6-13456
+nofor always اّ 6-1
+nofor always بّ 6-12
+nofor always ةّ 6-16
+nofor always ثّ 6-1456
+nofor always تّ 6-2345
+nofor always جّ 6-245
+nofor always حّ 6-156
+nofor always خّ 6-1346
+nofor always دّ 6-145
+nofor always ذّ 6-2346
+nofor always رّ 6-1235
+nofor always زّ 6-1356
+nofor always سّ 6-234
+nofor always شّ 6-146
+nofor always صّ 6-12346
+nofor always ضّ 6-1246
+nofor always طّ 6-23456
+nofor always ظّ 6-123456
+nofor always عّ 6-12356
+nofor always غّ 6-126
+nofor always فّ 6-124
+nofor always قّ 6-12345
+nofor always كّ 6-13
+nofor always لّ 6-123
+nofor always مّ 6-134
+nofor always نّ 6-1345
+nofor always هّ 6-125
+nofor always وّ 6-2456
+nofor always يّ 6-24
+# Lam-alef with shadda: shadda belongs to the lam, so it is written lam, shadda, alef (as in إلّا).
+nofor always لّا 6-1236
+# Sukun before lam: in a word a letter with sukun is often followed by lam (يَسْلَمُ, إِسْلَام); the
+# math table's 25-123 read those two cells back as the proportion sign ∷. Güven reads them as
+# sukun and lam after a letter; a sukun does not begin a word, so the two cells alone stay ∷.
+# Güven Braille Klavye, 15 December 2026 (issue 184).
+nofor midendword \x0652\x0644 25-123

@@ -1,0 +1,27 @@
+# Güven English U.S. Grade 3 table
+#
+# Grade 3 rules: the English U.S. Grade 3 table en-us-g3-abk.ctb by Nalin Sathyan,
+# copyright (C) 2019-2020 IBus-Braille Development Team, published in his public
+# repository https://github.com/zendalona/libbraille-input
+# Used, modified and distributed in Güven Braille Klavye with the author's written
+# permission of 1 November 2026, whether the app is free or paid.
+#
+# Structure: the public English U.S. Grade 2 table (which includes Grade 1) is
+# compiled first, followed by the Grade 3 rules in their original order and opcodes,
+# split into four parts, and Güven's own backward corrections.
+# No deprecated uplow opcode or dot-7 definition is included.
+#
+#+language: en
+#+region: en-US
+#+type: literary
+#+contraction: full
+#+grade: 3
+#+dots: 6
+#+direction: both
+
+include en-us-g2.ctb
+include en-us-g3-guven-part-01.cti
+include en-us-g3-guven-part-02.cti
+include en-us-g3-guven-part-03.cti
+include en-us-g3-guven-part-04.cti
+include en-us-g3-guven-backward-fixes.cti

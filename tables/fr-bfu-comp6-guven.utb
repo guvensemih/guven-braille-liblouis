@@ -1,0 +1,103 @@
+# Güven Braille Klavye, 16 December 2026 (issue 184, K-204): French uncontracted.
+# Liblouis fr-bfu-comp6.utb (LGPL 2.1 or later) as it is, rule for rule the same as Liblouis master,
+# plus the back-translation rules below, which read numbers as the CBFU (2008) writes them.
+include fr-bfu-comp6.utb
+
+# CBFU 1.2b: dot 6 makes the Antoine cells digits until a space or the base-value sign 5-6, letters
+# between them included ("18h30" = 6 1-6 1-2-5-6 1-2-5 1-4-6 3-4-5-6; "1939-1945" has one dot 6).
+# Liblouis ends the number at the first letter and reads 1-4-6 as i circumflex ("18hî0"). Variable 1
+# holds "inside a number"; an Antoine cell after a cell that is neither an Antoine cell nor dot 6 gets
+# a dot 6 before it, the way Liblouis writes such a number itself. Not after 5, which opens the signs
+# of two cells "#" (5-3-4-5-6) and "<" (5-1-2-6), nor after the capital sign 4-6.
+# Liblouis 3.35 and master test a swap class wrongly in back-translation (back_swapTest reads the
+# operator instead of the count), so each Antoine cell has its own rule.
+nofor pass2 @6@16 *#1=1
+nofor pass2 @6@126 *#1=1
+nofor pass2 @6@146 *#1=1
+nofor pass2 @6@1456 *#1=1
+nofor pass2 @6@156 *#1=1
+nofor pass2 @6@1246 *#1=1
+nofor pass2 @6@12456 *#1=1
+nofor pass2 @6@1256 *#1=1
+nofor pass2 @6@246 *#1=1
+nofor pass2 @6@3456 *#1=1
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@16] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@126] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@146] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@1456] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@156] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@1246] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@12456] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@1256] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@246] @6*
+nofor pass2 #1=1_1!@16_1!@126_1!@146_1!@1456_1!@156_1!@1246_1!@12456_1!@1256_1!@246_1!@3456_1!@6_1!@5_1!@46[@3456] @6*
+# The signs of two cells whose second cell is an Antoine cell, 5-1-2-6 (<) and 5-3-4-5-6 (#): a digit
+# after them gets its dot 6 too ("1<2").
+nofor pass2 #1=1_2@5@126[@16] @6*
+nofor pass2 #1=1_2@5@126[@126] @6*
+nofor pass2 #1=1_2@5@126[@146] @6*
+nofor pass2 #1=1_2@5@126[@1456] @6*
+nofor pass2 #1=1_2@5@126[@156] @6*
+nofor pass2 #1=1_2@5@126[@1246] @6*
+nofor pass2 #1=1_2@5@126[@12456] @6*
+nofor pass2 #1=1_2@5@126[@1256] @6*
+nofor pass2 #1=1_2@5@126[@246] @6*
+nofor pass2 #1=1_2@5@126[@3456] @6*
+nofor pass2 #1=1_2@5@3456[@16] @6*
+nofor pass2 #1=1_2@5@3456[@126] @6*
+nofor pass2 #1=1_2@5@3456[@146] @6*
+nofor pass2 #1=1_2@5@3456[@1456] @6*
+nofor pass2 #1=1_2@5@3456[@156] @6*
+nofor pass2 #1=1_2@5@3456[@1246] @6*
+nofor pass2 #1=1_2@5@3456[@12456] @6*
+nofor pass2 #1=1_2@5@3456[@1256] @6*
+nofor pass2 #1=1_2@5@3456[@246] @6*
+nofor pass2 #1=1_2@5@3456[@3456] @6*
+# Liblouis writes "+1" and "=1" at the start of a number as 6 2-3-5 and 6 2-3-5-6 and adds the dot 6
+# of the digit after them in this pass, so its rule does not set variable 1; the digit sets it here.
+nofor pass2 _2@6@235[@16] *#1=1
+nofor pass2 _2@6@235[@126] *#1=1
+nofor pass2 _2@6@235[@146] *#1=1
+nofor pass2 _2@6@235[@1456] *#1=1
+nofor pass2 _2@6@235[@156] *#1=1
+nofor pass2 _2@6@235[@1246] *#1=1
+nofor pass2 _2@6@235[@12456] *#1=1
+nofor pass2 _2@6@235[@1256] *#1=1
+nofor pass2 _2@6@235[@246] *#1=1
+nofor pass2 _2@6@235[@3456] *#1=1
+nofor pass2 _2@6@2356[@16] *#1=1
+nofor pass2 _2@6@2356[@126] *#1=1
+nofor pass2 _2@6@2356[@146] *#1=1
+nofor pass2 _2@6@2356[@1456] *#1=1
+nofor pass2 _2@6@2356[@156] *#1=1
+nofor pass2 _2@6@2356[@1246] *#1=1
+nofor pass2 _2@6@2356[@12456] *#1=1
+nofor pass2 _2@6@2356[@1256] *#1=1
+nofor pass2 _2@6@2356[@246] *#1=1
+nofor pass2 _2@6@2356[@3456] *#1=1
+# CBFU 1.7b: 5-6 after a number marks the cells after it as letters again ("88Haüy", "1â", "1-âge",
+# "1.â"). Inside a number it becomes 5-6-7-8, which only this table reads, as a private character the
+# last correct rule drops: the main pass ends a number after any character that is no digit and no
+# number sign, wherever the number stands then. Liblouis reads 5-6 as the low quotation mark, which
+# ended the number too but stayed in the text, or with 2-4-6 after it as o with stroke ("1øuf").
+nofor sign \xE000 5678
+nofor pass2 #1=1[@56] @5678#1=0
+# CBFU 1.2e: dot 3 before a digit inside a number is the thousands space ("36 000"); Liblouis reads
+# an apostrophe. The digit after it gets its dot 6 from the rule above.
+nofor pass2 #1=1[@3]@16 @0
+nofor pass2 #1=1[@3]@126 @0
+nofor pass2 #1=1[@3]@146 @0
+nofor pass2 #1=1[@3]@1456 @0
+nofor pass2 #1=1[@3]@156 @0
+nofor pass2 #1=1[@3]@1246 @0
+nofor pass2 #1=1[@3]@12456 @0
+nofor pass2 #1=1[@3]@1256 @0
+nofor pass2 #1=1[@3]@246 @0
+nofor pass2 #1=1[@3]@3456 @0
+nofor pass2 #1=1@0 *#1=0
+
+# CBFU 1.3b writes the quotation marks next to their word, the opening one before it and the closing
+# one after it, and Liblouis reads them so; 2-3-5-6 alone has no side, so it is the plain quotation
+# mark, as TalkBack writes it.
+nofor correct `["\x00AB"]~ "\""
+nofor correct "\xE000" ?

@@ -1,0 +1,30 @@
+# Güven Braille Klavye, 15 December 2026 (issue 184): German uncontracted (Basisschrift).
+# The lines of Liblouis de-g0.utb (SBS, Bue Vester-Andersen, Bert Frees; LGPL 2.1 or later), reading
+# de-chardefs6-guven.cti and de-g0-core-guven.uti, its copies with reading fixes, plus the rules below.
+# They only read cells back and come before the original rules, which they win ties against.
+include de-eurobrl6.dis
+include de-chardefs6-guven.cti
+# ( and ) share 2-3-5-6: it is ( at a word's start and alone, ) after a letter or a number ("(a)", "a)").
+nofor midendword \x0029 2356
+# Running text leaves out dot 6 before ) right after a number (BSKDL 2.3.1.8: "(43)"); midnum too,
+# because endnum is not taken when a-j, which could be a digit, follows ("1)a").
+nofor endnum \x0029 2356
+nofor midnum \x0029 2356
+# ) after a number and ] at a word's end are read in de-chardefs6-guven.cti, before [ is defined.
+# Dot 6 after a letter is the apostrophe and, after a run of capitals opened by 4-5, the lowercase sign
+# (BSKDL 2.2.1, 2.6, K-203). The table read every one as the lowercase sign and dropped the apostrophe
+# ("geht's" came back as "gehts"). It is read as the apostrophe here, and the correction below drops
+# it again after two capitals and before a lowercase letter ("ICs", "KPdSU"). After one capital it
+# stays ("D'arcy", "O'Neil", "geht's"); 4-5 before one capital then dot 6 ("As") is read "A's".
+nofor midword \x0027 6
+nofor endword \x0027 6
+nofor correct $U$U["'"]$u ?
+# 3-3-3 is the ellipsis, read back as one character like the Spanish table.
+nofor always \x2026 3-3-3
+# % and ° after a number and : inside one, read without the spaces de-g0-core-guven.uti no longer adds.
+nofor endnum % 3456-245-356
+nofor endnum \x00B0 4-356
+nofor midnum : 4-25
+include de-accents.cti
+include de-g0-core-guven.uti
+include latinLowercase.uti

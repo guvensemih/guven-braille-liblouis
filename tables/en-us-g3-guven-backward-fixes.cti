@@ -1,0 +1,12 @@
+# Güven English U.S. Grade 3 targeted backward corrections
+# Production post-backtranslation rules; they do not participate in forward translation.
+# Rules are limited to whole words at start/end, space, or punctuation boundaries.
+
+nofor correct `["TURNABOUTOUT'S"]~ "TURNABOUT'S"
+nofor correct `["TURNABOUTOUT'S"]$sp "TURNABOUT'S"
+nofor correct $sp["TURNABOUTOUT'S"]~ "TURNABOUT'S"
+nofor correct $sp["TURNABOUTOUT'S"]$sp "TURNABOUT'S"
+nofor correct `[";coming"]~ "becoming"
+nofor correct `[";coming"]$sp "becoming"
+nofor correct $sp[";coming"]~ "becoming"
+nofor correct $sp[";coming"]$sp "becoming"

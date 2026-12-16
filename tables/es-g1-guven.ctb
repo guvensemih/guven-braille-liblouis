@@ -1,0 +1,19 @@
+# Güven Braille Klavye, 15 December 2026 (issue 184): Spanish uncontracted.
+# The lines of Liblouis es-g1.ctb (Bert Frees, LGPL 2.1 or later), reading es-chardefs-guven.cti, its
+# character definitions with the euro, ellipsis, per mille and em dash fixed, plus the rules below.
+
+include es-chardefs-guven.cti
+include braille-patterns.cti
+include litdigits6Dots.uti
+include digits6Dots.uti
+
+numsign 3456
+capsletter 46
+begcapsword 46-46
+numericmodechars .,
+
+# ¿ and ¡ share their cells with ? (2-6) and ! (2-3-5); Spanish writes the inverted sign at the start
+# of a word, so those cells read back as ¿ and ¡ there ("¿Qué?", "¡Hola!", "¿¡Qué!?", a word of the
+# sign alone too, as TalkBack does) and as ? and ! after a letter ("a?").
+nofor prepunc \x00BF 26
+nofor prepunc \x00A1 235
