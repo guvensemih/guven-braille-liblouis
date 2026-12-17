@@ -19,7 +19,7 @@ Kaynak dosyalar:
 Tablolar:
 - `tables/tr-g1.ctb`: Türkçe kısaltmasız tablo. Harfler, rakamlar ve noktalama İngilizce UEB tablolarından değil `tr-guven-base.cti`'den gelir. Değişiklik tarihleri: 13 Mayıs, 6 Haziran ve 21 Temmuz 2026.
 - `tables/tr-g2.ctb`: Türkçe kısaltmalı tablo. Ekler ve kökler, sayılar, kesme işareti ve @ için kurallar; bir bilgisayar kısaltması kaldırıldı; 2345-12 "tabiat" yazar. Değişiklik tarihleri: 13 ve 31 Mayıs, 6 Haziran, 7, 16, 17 ve 21 Temmuz, 12, 22 ve 27 Ağustos, 1 ve 7 Eylül, 30 Ekim ve 8 Kasım 2026.
-- `tables/tr-guven-base.cti`: Güven Braille Klavye için yazıldı (MEB Türkçe Braille Yazım Rehberi 1991 esas alınarak); Türkçe tabloların temel karakter ve noktalama tanımları. Aynı lisansla (LGPL 2.1 ya da sonrası) dağıtılır.
+- `tables/tr-guven-base.cti`: Güven Braille Klavye için yazıldı (MEB Türkçe Braille Yazım Rehberi 1991 esas alınarak); Türkçe tabloların temel karakter ve noktalama tanımları. Aynı lisansla (LGPL 2.1 ya da sonrası) dağıtılır. 17 Aralık 2026: I'nın küçüğü ı, İ'nin küçüğü i tanımları öbür harf tanımlarından önceye alındı.
 - `tables/ar-ar-g1-guven.utb`: Arapça kısaltmasız; `ar-ar-g1.utb` ve şeddenin harften önce yazıldığı hücreleri geri çeviren kurallar. 8 ve 15 Aralık 2026.
 - `tables/es-g1-guven.ctb` ve `tables/es-chardefs-guven.cti`: İspanyolca kısaltmasız; `es-g1.ctb` ve `es-chardefs.cti`'nin kopyaları, €, …, ‰ ve — Unicode kod noktalarıyla, ¿ ve ¡ sözcük başında. 15 Aralık 2026.
 - `tables/de-g0-guven.utb`, `tables/de-chardefs6-guven.cti` ve `tables/de-g0-core-guven.uti`: Almanca kısaltmasız; `de-g0.utb`'nin ve iki dosyasının kopyaları, hücreleri geri çevirmek için düzeltmelerle. 15 ve 16 Aralık 2026.
@@ -49,7 +49,7 @@ Changes:
 - `liblouis/metadata.c`, 15 August 2026: `CHARSIZE`, a `size_t`, is printed with `%zu` instead of `%ld`.
 - `tables/tr-g1.ctb`: Turkish uncontracted; letters, digits and punctuation come from `tr-guven-base.cti` instead of the English UEB include chain. Changed on 13 May, 6 June and 21 July 2026.
 - `tables/tr-g2.ctb`: Turkish Grade 2; rules for suffixes and roots, numbers, the apostrophe and the at sign; one computer contraction removed; "tabiat" for 2345-12. Changed on 13 and 31 May, 6 June, 7, 16, 17 and 21 July, 12, 22 and 27 August, 1 and 7 September, 30 October and 8 November 2026.
-- `tables/tr-guven-base.cti`: written for Güven Braille Klavye, the base character and punctuation definitions of the Turkish tables; released under the same license (LGPL 2.1 or later).
+- `tables/tr-guven-base.cti`: written for Güven Braille Klavye, the base character and punctuation definitions of the Turkish tables; released under the same license (LGPL 2.1 or later). 17 December 2026: the lowercase of I (ı) and of İ (i) are defined before the other letter definitions.
 - `tables/ar-ar-g1-guven.utb`: Arabic uncontracted; `ar-ar-g1.utb` plus rules that read back shadda typed before its letter. 8 and 15 December 2026.
 - `tables/es-g1-guven.ctb` and `tables/es-chardefs-guven.cti`: Spanish uncontracted; copies of `es-g1.ctb` and `es-chardefs.cti` with €, …, ‰ and — at their Unicode code points and ¿ and ¡ at a word's start. 15 December 2026.
 - `tables/de-g0-guven.utb`, `tables/de-chardefs6-guven.cti` and `tables/de-g0-core-guven.uti`: German uncontracted; copies of `de-g0.utb` and two of its files with fixes for reading cells back. 15 and 16 December 2026.

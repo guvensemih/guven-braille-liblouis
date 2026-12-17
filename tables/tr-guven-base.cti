@@ -28,6 +28,13 @@ space \x000d 0       CARRIAGE RETURN
 space \x200b 0       ZERO WIDTH SPACE
 
 # ── 2. Latin temel harfler (a-z + base uppercase) ──────────────
+# Türkçe'ye özel "noktalı/noktasız i" kuralı:
+#   Latin'de büyük I'nın küçüğü i'dir; Türkçe'de I'nın küçüğü ı, İ'nin küçüğü i.
+# Liblouis bir karakterin İLK base kuralını tutar, sonrakini yok sayar; bu yüzden
+# bu iki satır latinLetterDef6Dots.uti'deki "base uppercase I i"den ÖNCE gelir (525).
+base uppercase I \x0131         I → ı
+base uppercase \x0130 i         İ → i
+
 # Bu include 26 lowercase + 26 base uppercase getirir.
 # Tek başına yetersiz: capsletter/capsword kuralları aşağıda tanımlanır.
 include latinLetterDef6Dots.uti
@@ -47,11 +54,6 @@ base uppercase \x00d6 \x00f6    Öö
 base uppercase \x015e \x015f    Şş
 base uppercase \x00dc \x00fc    Üü
 
-# Türkçe'ye özel "noktalı/noktasız i" kuralı:
-#   Latin'de büyük I'nın küçüğü i'dir; Türkçe'de I'nın küçüğü ı, İ'nin küçüğü i.
-# latinLetterDef6Dots.uti satır 61 "base uppercase I i" tanımını override ediyoruz.
-base uppercase I \x0131         I → ı
-base uppercase \x0130 i         İ → i
 
 # ── 4. Büyük harf işareti (MEB) ────────────────────────────────
 capsletter 6
