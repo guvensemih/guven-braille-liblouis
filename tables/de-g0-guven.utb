@@ -3,6 +3,10 @@
 # de-chardefs6-guven.cti and de-g0-core-guven.uti, its copies with reading fixes, plus the rules below.
 # They only read cells back and come before the original rules, which they win ties against.
 include de-eurobrl6.dis
+# 4 and e is both an e with an unspecified accent (BSKDL 2.8.1) and the euro sign (2.8.2); after a
+# letter, or the dot-6 apostrophe, which this table defines as a letter, it is read é ("café", "l'été"), elsewhere
+# € (K-207). Before de-chardefs6-guven.cti, where € is defined.
+nofor midendword \x00E9 4-15
 include de-chardefs6-guven.cti
 # ( and ) share 2-3-5-6: it is ( at a word's start and alone, ) after a letter or a number ("(a)", "a)").
 nofor midendword \x0029 2356
