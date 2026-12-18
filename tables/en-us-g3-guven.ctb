@@ -5,6 +5,7 @@
 # repository https://github.com/zendalona/libbraille-input
 # Used, modified and distributed in Güven Braille Klavye with the author's written
 # permission of 1 November 2026, whether the app is free or paid.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 #
 # Structure: the public English U.S. Grade 2 table (which includes Grade 1) is
 # compiled first, followed by the Grade 3 rules in their original order and opcodes,

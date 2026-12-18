@@ -1,4 +1,5 @@
 # Güven Braille Klavye, 16 December 2026 (issue 184, K-204): French uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 # Liblouis fr-bfu-comp6.utb (LGPL 2.1 or later) as it is, rule for rule the same as Liblouis master,
 # plus the back-translation rules below, which read numbers as the CBFU (2008) writes them.
 include fr-bfu-comp6.utb

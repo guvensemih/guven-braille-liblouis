@@ -1,5 +1,6 @@
 # liblouis: Türkçe Braille temel karakter ve noktalama tanımları
 # (Guven Keyboard — MEB Türkçe Braille Yazım Rehberi 1991 esas alınmıştır)
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 #
 # Bu dosya, İngilizce UEB include zincirinden bağımsız, minimal ve
 # denetlenebilir bir Türkçe temel sağlar. Faz 1 kapsamı:

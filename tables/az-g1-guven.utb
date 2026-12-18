@@ -1,4 +1,5 @@
 # Güven Braille Klavye, 18 December 2026 (issue 184, K-209): Azerbaijani uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 #
 # Liblouis has no Azerbaijani table, and no official Azerbaijani braille code could be found. The
 # Azerbaijani braille in use today is Turkish braille with one more letter: ə and Ə are 3-4. Every other

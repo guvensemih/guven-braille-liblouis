@@ -1,4 +1,5 @@
 # Güven Braille Klavye, 15 December 2026 (issue 184): Spanish uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 # The lines of Liblouis es-g1.ctb (Bert Frees, LGPL 2.1 or later), reading es-chardefs-guven.cti, its
 # character definitions with the euro, ellipsis, per mille and em dash fixed, plus the rules below.
 

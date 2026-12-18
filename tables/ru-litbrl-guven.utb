@@ -1,4 +1,5 @@
 # Güven Braille Klavye, 18 December 2026 (issue 184, K-204): Russian uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 # Liblouis ru-litbrl-detailed.utb (LGPL 2.1 or later) as it is, the same as Liblouis 3.40.0 and master,
 # plus the back-translation rules below, which read typed braille as ГОСТ Р 58511-2019 ("Символы Брайля
 # и оформление брайлевских изданий", based on the "Общеупотребительный Брайль" guidelines) writes it.

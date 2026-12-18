@@ -1,6 +1,7 @@
 # Güven English U.S. Grade 3 rules — part 3 of 4
 # Rules from en-us-g3-abk.ctb by Nalin Sathyan, copyright (C) 2019-2020 IBus-Braille
 # Development Team, used with the author's written permission (1 November 2026).
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 # Original order and opcodes are kept; "source line" is the rule's line in that file.
 # Every emitted cell is restricted to dots 1-6.
 # Natural backward ambiguities are documented and tested rather than hidden by ordering.

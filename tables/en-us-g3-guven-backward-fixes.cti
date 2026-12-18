@@ -1,4 +1,5 @@
 # Güven English U.S. Grade 3 targeted backward corrections
+# Copyright (C) 2026 Semih Güven (Güven Apps)
 # Production post-backtranslation rules; they do not participate in forward translation.
 # Rules are limited to whole words at start/end, space, or punctuation boundaries.
 
