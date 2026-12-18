@@ -1,0 +1,34 @@
+# Güven Braille Klavye, 18 December 2026 (issue 184, K-209): Azerbaijani uncontracted.
+#
+# Liblouis has no Azerbaijani table, and no official Azerbaijani braille code could be found. The
+# Azerbaijani braille in use today is Turkish braille with one more letter: ə and Ə are 3-4. Every other
+# Azerbaijani letter (ç ğ ı i ö ş ü, x and q) is written as in Turkish. So this table is Güven's Turkish
+# uncontracted table (tr-guven-base.cti, as tr-g1.ctb uses it) with ə at 3-4; the slash, 3-4 in Turkish,
+# moves to 5-6 3-4, like the other signs that begin with 5-6.
+#
+# Liblouis keeps the first definition of a character when it writes text and the first definition of a
+# cell when it reads cells back, so ə and the slash come before the Turkish base: "/" is written 5-6 3-4
+# and 3-4 reads back as ə, not as the base's slash.
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 2.1 of
+#  the License, or (at your option) any later version. It is distributed in the hope that it will be
+#  useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+#  A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+#-index-name: Azerbaijani, uncontracted
+#-display-name: Azerbaijani uncontracted braille
+#
+#+language: az
+#+type: literary
+#+contraction: no
+#+grade: 1
+#+dots: 6
+
+lowercase \x0259 34             LATIN SMALL LETTER SCHWA (ə)
+base uppercase \x018f \x0259    Əə
+sign / 56-34                    SOLIDUS (3-4 is ə here)
+
+include tr-guven-base.cti
+
+midendnumericmodechars .,:/-
