@@ -1,0 +1,239 @@
+# Güven Braille Klavye, 19 December 2026 (issue 184): Italian uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
+# Liblouis it-it-comp6.utb (ViewPlus Technologies, JJB Software, Mesar Hameed, Vision Dept SRL,
+# Christian Comaschi; LGPL 2.1 or later) as it is, plus the back-translation rules below for typed
+# braille, measured against Codice Braille Italiano (Biblioteca Italiana per i Ciechi, 2022).
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 2.1 of
+#  the License, or (at your option) any later version.
+#
+#+language: it
+#+type: literary
+#+contraction: no
+#+dots: 6
+#+direction: both
+
+# The rule book writes an ordinal number with the number sign, the digits in the lower cells (1 is 2,
+# 2 is 2-3 ... 0 is 3-5-6) and o or a ("1º" 3-4-5-6 2 1-3-5, "2ª"). Pass 3 marks such a number sign
+# (@3456cd); here it goes, and each lower cell up to o or a is its digit. A simple fraction is the
+# same lower digits for the numerator and the digits for the denominator ("3/4" 3-4-5-6 2-5 1-4-5);
+# pass 3 marks its number sign @3456ce, and the slash and a number sign go before the denominator.
+# Neither comes right after a digit ("5%", "5%,a"). These rules come first, so a lower 7 2-3-5-6 is a
+# digit and no parenthesis ("(7/8)").
+nofor pass2 [@3456cd] #9=1?
+nofor pass2 [@3456ce] #9=2?
+nofor pass2 #9>0[@2] @2cd
+nofor context @2cd "1"
+nofor pass2 #9>0[@23] @23cd
+nofor context @23cd "2"
+nofor pass2 #9>0[@25] @25cd
+nofor context @25cd "3"
+nofor pass2 #9>0[@256] @256cd
+nofor context @256cd "4"
+nofor pass2 #9>0[@26] @26cd
+nofor context @26cd "5"
+nofor pass2 #9>0[@235] @235cd
+nofor context @235cd "6"
+nofor pass2 #9>0[@2356] @2356cd
+nofor context @2356cd "7"
+nofor pass2 #9>0[@236] @236cd
+nofor context @236cd "8"
+nofor pass2 #9>0[@35] @35cd
+nofor context @35cd "9"
+nofor pass2 #9>0[@356] @356cd
+nofor context @356cd "0"
+nofor pass2 #9=1[@135] #9=0@135cd
+nofor pass2 #9=1[@1] #9=0@1cd
+nofor context @135cd "º"
+nofor pass2 #9=2[$D] #9=0#1=1#5=0@34cd@3456*
+nofor context @1cd "ª"
+
+# The apostrophe 3 after a letter at the end of a word ("po'", "un po' di") came back as nothing, or
+# before the next word ("po 'di"); a back-translation pass reads it as the apostrophe there. Not in a
+# number, where it-it-comp6.utb reads 3 as the point ("12."); "l'acqua" stays as it was.
+# The rules look back at the letter instead of taking it, so an apostrophe it-it-comp6.utb holds
+# before that letter is still written ("l'a'").
+nofor pass2 #1=0_1$l[@3]$s @3c
+nofor pass2 #1=0_1$l[@3]~ @3c
+nofor pass2 #1=0_1@34d[@3]$s @3c
+nofor pass2 #1=0_1@34d[@3]~ @3c
+nofor context @3c "'"
+
+# The percent sign 3-4-5-6 3-5-6 after a number ("5%", "50%", as it-it-comp6.utb writes it) came back
+# with the degree sign: the number begins the math context, where 3-5-6 is the degree sign. The rule
+# looks back at the digit before the number sign instead of taking the number, so it-it-comp6.utb still
+# begins the number and writes an apostrophe waiting before it ("l'8%"); the second rule is for a
+# second percent sign ("5%%").
+# Codice Braille Italiano (Biblioteca Italiana per i Ciechi, 2022) writes the per mille sign 3-4-5-6
+# 3-5-6 3-5-6 after a number; it-it-comp6.utb has it for writing only, so it came back as "5%°".
+nofor pass2 _1$D[@3456@356@356] @356ce
+nofor context @356ce "‰"
+nofor pass2 _1$D[@3456@356] @356c
+nofor pass2 _2@3456@356[@3456@356] @356c
+nofor context @356c "%"
+
+# In the math context a number begins, it-it-comp6.utb reads 2-5-6 as the slash, also at the end of
+# a word, so a sentence ending in a number ended in "/" ("2026/", "5%/"). There it is the full stop.
+nofor pass2 #1=1[@256]$s @256c
+nofor pass2 #1=1[@256]~ @256c
+nofor context @256c "."
+# The same for the question mark 2-6, which is the opening math parenthesis there ("2026(" for
+# "2026?"); and for the closing parenthesis 2-3-5-6, which is the equals sign there ("(2026="), when
+# a parenthesis 2-3-5-6 opened before it (#7 counts the open ones, a closing one in the text counts
+# too), so "3+2=", "(a) 3+2=" and "(a (b) 1)" are read right. The opening rule takes the space before
+# it, so it ends the math context the way it-it-comp6.utb ends it at a space ("1 (a!)"). A closing one
+# in the text writes an apostrophe it-it-comp6.utb holds ("(po')"). Two closing ones after a number
+# close both ("(a (1)) 2="). 2-3-5-6 4-5-6 begins bold and 4-5-6 2-3-5-6 ends it; neither is a
+# parenthesis. After a letter 4-5-6 is the underscore in it-it-comp6.utb, so there 2-3-5-6 closes
+# ("(sì_) 2="), unless the 4-5-6 follows a digit ("(a1 2)" with 1 in bold); the rules look back at
+# the input, which still has 4-5-6; ì is never a digit. Up to three closing ones in a row after a
+# number close them all, also before . , ; : ? ! at the end of a word ("(2026).", "(a (1)). 2=").
+nofor pass2 #1=1[@26]$s @26c
+nofor pass2 #1=1[@26]~ @26c
+nofor context @26c "?"
+nofor pass2 $s[@2356] #1=0#2=0#3=0#4=0#5=0#7+@2356b
+nofor pass2 `[@2356] #7+@2356b
+nofor pass2 #1=0#7>0_2$l@456[@2356] #7-@2356c
+nofor pass2 #5=1#7>0_2$l@456[@2356] #7-@2356c
+nofor pass2 #7>0_2@34d@456[@2356] #7-@2356c
+nofor pass2 #7>0_1@456[@2356] *
+nofor pass2 #1=1#7>0[@2356]$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]~ #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@256$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@256~ #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@2$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@2~ #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@23$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@23~ #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@25$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@25~ #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@26$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@26~ #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@235$s #7-@2356c
+nofor pass2 #1=1#7>0[@2356]@235~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@256$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@256~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@2$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@2~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@23$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@23~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@25$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@25~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@26$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@26~ #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@235$s #7-@2356c
+nofor pass2 #1=1#7>1[@2356]@2356@235~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@256$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@256~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@2$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@2~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@23$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@23~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@25$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@25~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@26$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@26~ #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@235$s #7-@2356c
+nofor pass2 #1=1#7>2[@2356]@2356@2356@235~ #7-@2356c
+nofor pass2 #1=0#7>0[@2356@456] *
+nofor pass2 #1=0#6=0#7>0[@2356] #7-@2356
+nofor pass2 #1=0#6=1#7>0[@2356] #6=0#7-@3e@2356
+nofor pass2 #1=0#6=2#7>0[@2356] #6=0#7-@3e-3e@2356
+nofor context @2356c ")"
+
+# it-it-comp6.utb holds an apostrophe 3 until the next cell (#6=1) and writes it there, but its rule that
+# begins a number at the number sign comes first and the apostrophe was lost ("l8" for "l'8"). Here the
+# number sign after a held apostrophe writes it, and begins the number as that rule does.
+nofor pass2 #6=1[@3456]$D #6=0#1=1#5=0@3e@3456
+nofor pass2 #6=1[@3456@3456] #1=0#2=0#3=0#4=0#5=0#6=0@3e@3456a
+
+# The rule book writes the degree sign 3-4-5 after a number ("2°"); it-it-comp6.utb writes the degree
+# sign 3-5-6 and reads 3-4-5 in a number as ">" ("2>"). 3-4-5 after a digit at the end of a word, or
+# before the capital sign ("20°C"), is the degree sign; before a number it stays ">" ("2>1").
+nofor pass2 #1=1#5=0_1$D[@345]$s @345c
+nofor pass2 #1=1#5=0_1$D[@345]~ @345c
+nofor pass2 #1=1#5=0_1$D[@345]@46 @345c
+nofor pass2 #1=1#5=0_1$D[@345]@256 @345c
+nofor pass2 #1=1#5=0_1$D[@345]@2 @345c
+nofor context @345c "°"
+
+# The rule book writes minutes and seconds (and the prime) with 6 and 6 6 after a number ("05'",
+# "37''"); it-it-comp6.utb read them as "`".
+nofor pass2 #1=1_1$D[@6@6] @6c-6c
+nofor pass2 #1=1_1$D[@6] @6c
+nofor context @6c "'"
+
+
+include it-it-comp6.utb
+
+# it-it-comp6.utb reads 3-4 as ì only in a word at the start of the text: after a space its rule did
+# not match ("oggi è luned/"); and it wrote ì by a context rule, which takes no capital sign ("ì" for
+# 4-6 3-4, "LUNEDì"). Here 3-4 after an Italian letter or the capital sign becomes a cell of its own
+# in pass 3, which back-translation runs before it-it-comp6.utb's pass 2, and that cell is the letter
+# ì, so the capital sign and the capital word make it Ì as they do any letter. brlitalianword (the
+# Italian letters and the capital sign, not 3-4 itself) is defined in it-it-comp6.utb, so this comes
+# after the include. 3-4 elsewhere stays "/" ("a / b", "http://"), and so does 3-4 right after the
+# digits of a number, which are the cells of a to j ("1/2", "1.000,5/2"): the first rules take the
+# number, and in it (#8, until a space or the letter sign 4-5-6) the digits after each decimal comma 2
+# or point 3, so 3-4 after them is no letter's, while "dai,dì" and "d'addì" stay words; they
+# take the number sign twice (#) too, so a word after # is read as a word ("#dì").
+attribute brlitlowdigit ⠂⠆⠒⠲⠢⠖⠶⠦⠔⠴
+nofor pass3 #8=1_1$D[@3456]%brlitlowdigit @3456
+nofor pass3 #8=1_2@3456@356[@3456]%brlitlowdigit @3456
+nofor pass3 [@3456]@356$D @3456
+nofor pass3 [@3456]%brlitlowdigit.@135$s @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135~ @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@256 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@2 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@23 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@25 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@26 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@235 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@2356 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@135@356 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1$s @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1~ @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@256 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@2 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@23 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@25 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@26 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@235 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@2356 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.@1@356 @3456cd
+nofor pass3 [@3456]%brlitlowdigit.$D #8=2@3456ce
+nofor pass3 @3456@3456 #8=0*
+nofor pass3 @3456$D. #8=1*
+nofor pass3 #8=1_1$D@2$D. *
+nofor pass3 #8=1_1$D@3$D. *
+nofor pass3 #8=2$D. #8=1*
+nofor pass3 $s #8=0*
+nofor pass3 @456 #8=0*
+# The rule book writes the slash 3-4 ("e/o" 1-5 3-4 1-3-5); ì comes only at the end of an Italian word,
+# so 3-4 between two letters is the slash ("e/o", "km/h").
+attribute brlitletter abcdefghijklmnopqrstuvwxyz
+attribute brlitafterslash abcdefghijklmnopqrstuvwxyzàèéòù⠨
+nofor pass3 %brlitletter[@34]%brlitafterslash @34cd
+nofor context @34cd "/"
+nofor pass3 %brlitalianword[@34] @34d
+# A letter that is no digit (k to z) ends the number for the rules above ("1kg1/2"); it comes after
+# them, so "1sì" and "1km/h" are still read by them.
+attribute brlitnodigitletter klmnopqrstuvwxyz
+nofor pass3 #8=1%brlitnodigitletter #8=0*
+nofor always \x00EC 34d
+# it-it-comp6.utb reads 4-5-6 after a small letter as the underscore; ì is that letter too ("sì_a",
+# "1sì_a").
+nofor pass2 @34d[@456] @456a
+
+# it-it-comp6.utb has only È as a capital accented letter; the capital sign 4-6 before à, é, ì, ò and
+# ù left them small.
+base uppercase \x00C0 \x00E0
+base uppercase \x00C9 \x00E9
+base uppercase \x00CC \x00EC
+base uppercase \x00D2 \x00F2
+base uppercase \x00D9 \x00F9
