@@ -1,0 +1,151 @@
+# Güven Braille Klavye, 19 December 2026 (issue 184): Hindi uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
+# Liblouis hi-in-g1.utb with devanagari.cti and en-in-g1.ctb (National Institute for Empowerment of
+# Persons with Visual Disabilities, Braille Council of India; LGPL 2.1 or later) as it is, plus the rules
+# below, mostly for the back-translation of typed braille, measured against Bharati Braille 2.1 (NIEPVD, 2026).
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 2.1 of
+#  the License, or (at your option) any later version.
+#
+#+language: hi
+#+type: literary
+#+contraction: no
+#+dots: 6
+#+direction: both
+
+# Bharati Braille gives the Devanagari digits and the international digits the same cells (the number
+# sign 3-4-5-6 and a to j). A phone keyboard writes the international digits, which a number field, a
+# phone number and an SMS code take; Liblouis's own Hindi tests expect them too. Defined first, they are
+# what back-translation reads; Devanagari digits in a text still translate forward.
+include litdigits6Dots.uti
+include hi-in-g1.utb
+
+# The rules below are for back-translation only (nofor), measured against Bharati Braille 2.1 and
+# Liblouis's Hindi tests (hi_harness.yaml), whose backward failures they correct. #2 is 1 in a word where
+# an opening double quotation mark 2-3-6 came first and no closing one yet; #3 is 1 in a number, from the
+# number sign at a word start or after an opening parenthesis or quotation mark, a hyphen, a dash or a danda,
+# to the first letter that is no digit. An opening quotation mark, too, is read after a hyphen, a dash or a
+# danda ("“सम”—“सम”").
+
+# Liblouis gives the halant 4 and the capital sign 6 the letter attribute, which the rules below read before
+# a cell. 6 6 is the capital word sign of en-in-g1.ctb (also 6 6 6, 6 6 6 6) and 4 3-5-6 the half jha (झ्):
+# kept as they are.
+nofor pass2 [@6@6@6@6] *
+# 2-5-6 2-5-6 is the double danda (॥), read whole by devanagari.cti.
+nofor pass2 #2=1_1@356[@256@256] #2=0*
+nofor pass2 [@256@256] *
+nofor pass2 [@6@6@6] *
+nofor pass2 [@6@6] *
+nofor pass2 [@4@356] *
+
+# Bharati Braille 2.1, Hindi 6: dot 6 after a letter is the visarga ("दुःख", "अतः"); en-in-g1.ctb read it as
+# the capital sign and dropped it ("दुख").
+nofor pass2 _1$l[@6] @6c
+nofor context @6c "ः"
+
+# 3-5-6 is jha (झ) and the closing double quotation mark; at the end of a word it is jha ("समझ", "बोझ")
+# unless the word opened a quotation, also before a punctuation mark or a hyphen ("समझ!", "समझ-बूझ");
+# hi-in-g1.utb read the mark ("सम”").
+nofor pass2 #2=0_1$l[@356]$s @356c
+nofor pass2 #2=0_1$l[@356]~ @356c
+nofor pass2 #2=0_1$l[@356]@2 @356c
+nofor pass2 #2=0_1$l[@356]@256 @356c
+nofor pass2 #2=0_1$l[@356]@236 @356c
+nofor pass2 #2=0_1$l[@356]@235 @356c
+nofor pass2 #2=0_1$l[@356]@23 @356c
+nofor pass2 #2=0_1$l[@356]@25 @356c
+nofor pass2 #2=0_1$l[@356]@36 @356c
+nofor pass2 #2=0_1$l[@356]@2356 @356c
+nofor context @356c "झ"
+
+# 3-6 3-6 is the dash ("हैं—‘गया"); hi-in-g1.utb read two hyphens with spaces. It ends a number and, after a
+# closing quotation mark, the quotation ("24—बंदगी", "“सम”—समझ").
+nofor pass2 #2=1_1@356[@36@36] #2=0#3=0@36c
+nofor pass2 [@36@36] #3=0@36c
+nofor context @36c "—"
+
+# 3 3 3 is the ellipsis ("होते।..."); 3 alone is the chandrabindu, three of them are no Hindi letter;
+# hi-in-g1.utb read ". . .".
+nofor pass2 [@3@3@3] @3c
+nofor context @3c "..."
+
+# 2-5-6 after the closing single quotation mark 3-5-6 3 is the danda ("‘छायावाद’।"); hi-in-g1.utb read the
+# full stop there, the danda only after a Devanagari letter.
+nofor pass2 _2@356@3[@256] @256c
+nofor context @256c "।"
+
+# 4 2-5 is ञ् before a consonant ("पञ्च"); alone or at the end of a word it is the colon (":", "यथा:");
+# hi-in-g1.utb read ञ् everywhere.
+nofor pass2 [@4@25]$s @25c
+nofor pass2 [@4@25]~ @25c
+nofor context @25c ":"
+
+# 5-1235 at the start of a word, also after an opening quotation mark, a parenthesis or a hyphen, is the
+# vowel ऋ ("ऋण", "“ऋषि”"); devanagari.cti defines it noback, so
+# hi-in-g1.utb read its vowel sign ("ृण"). After a consonant 5-1235 stays the vowel sign ("कृपा").
+nofor pass2 `[@5@1235] @1235d
+nofor pass2 _1$s[@5@1235] @1235d
+nofor pass2 _1@236[@5@1235] @1235d
+nofor pass2 _1@2356[@5@1235] @1235d
+nofor pass2 _1@36[@5@1235] @1235d
+nofor pass2 _1@256[@5@1235] @1235d
+nofor context @1235d "ऋ"
+
+# Hindi letters whose cells en-chardefs.cti and en-in-g1.ctb give an English sign. भत is not ™ ("भतीजा"), in
+# the way devanagari.cti overrides ® with भर but for back-translation only, so that forward translation
+# still writes the half letter of भत्ता before its consonant. After a letter, 5-6 1-4-5 1-2-4-5 is ंदग,
+# not ° ("जिंदगी"), and the second 3-5 of 3-5 3-5 is ई, not * ("सीईओ"); alone and after a number they stay °
+# and * ("24°"): the digit cells are letters to Liblouis.
+nofor always \x092D\x0924 45-2345
+nofor pass2 #3=0_1$l[@56]@145@1245 @56e
+nofor context @56e "ं"
+nofor pass2 #3=0_1$l@35[@35] @35c
+nofor context @35c "ई"
+
+# Bharati Braille 2.1, Hindi 1: the half letter र् is 4-1235 before its consonant ("भर्ती" 45-4-1235-2345-35);
+# devanagari.cti's भर rule above wrote 45-1235-4.
+noback always \x092D\x0930\x094D 45-4-1235
+
+# The word state the rules above read.
+nofor pass2 _1$s[@236] #2=1*
+nofor pass2 `[@236] #2=1*
+nofor pass2 _1@2356[@236] #2=1*
+# After a dash 2-3-6 is the opening quotation mark; hi-in-g1.utb read the lowered digit 8 there.
+nofor pass2 _1@36[@236] #2=1@236c
+nofor context @236c "“"
+nofor pass2 _1@256[@236] #2=1*
+nofor pass2 _1$s[@3456] #3=1*
+nofor pass2 `[@3456] #3=1*
+nofor pass2 _1@2356[@3456] #3=1*
+nofor pass2 _1@236[@3456] #3=1*
+nofor pass2 _1@36[@3456] #3=1*
+nofor pass2 _1@256[@3456] #3=1*
+nofor pass2 [$s] #2=0#3=0*
+# In a word that opened a quotation, 3-5-6 at its end, also before a punctuation mark, is the closing quotation
+# mark ("“सम”,"; hi-in-g1.utb read jha before the comma); the mark after it ends the quotation. 2-5-6 after
+# 3-5-6 is the danda ("“सम”।", "समझ।"). Of two 3-5-6 at the end of a quoted word the first is jha ("“समझ”"). A space ends the quotation too, below. A test before a cell reads the
+# cells as typed, not the marks of the rules above.
+nofor pass2 #2=1_1$l[@356]@356 @356c
+nofor pass2 #2=1_1$l[@356]$s @356f
+nofor pass2 #2=1_1$l[@356]~ @356f
+nofor pass2 #2=1_1$l[@356]@2 @356f
+nofor pass2 #2=1_1$l[@356]@256 @356f
+nofor pass2 #2=1_1$l[@356]@236 @356f
+nofor pass2 #2=1_1$l[@356]@235 @356f
+nofor pass2 #2=1_1$l[@356]@23 @356f
+nofor pass2 #2=1_1$l[@356]@25 @356f
+nofor pass2 #2=1_1$l[@356]@36 @356f
+nofor pass2 #2=1_1$l[@356]@2356 @356f
+nofor context @356f "”"
+nofor pass2 _1@356[@256] #2=0@256c
+nofor pass2 #2=1_1@356[@2] #2=0*
+nofor pass2 #2=1_1@356[@236] #2=0*
+nofor pass2 #2=1_1@356[@235] #2=0*
+nofor pass2 #2=1_1@356[@23] #2=0*
+nofor pass2 #2=1_1@356[@25] #2=0*
+nofor pass2 #2=1_1@356[@36] #2=0*
+nofor pass2 #2=1_1@356[@2356] #2=0*
+attribute hidigitcell ⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚
+nofor pass2 #3=1[%hidigitcell] *
+nofor pass2 #3=1[$l] #3=0*
