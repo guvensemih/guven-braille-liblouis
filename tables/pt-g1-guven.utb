@@ -1,0 +1,243 @@
+# Güven Braille Klavye, 19 December 2026 (issue 184): Portuguese uncontracted.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
+# Liblouis pt-pt-g1.utb (ViewPlus Technologies, JJB Software, Eitan Isaacson, James Teh, Christian Egli,
+# Rui Batista, Mesar Hameed, Davy Kager, Bert Frees, Bue Vester-Andersen, Dave Mielke, Tiago Melo Casal;
+# LGPL 2.1 or later) as it is, plus the back-translation rules below for typed braille, measured against
+# Grafia Braille para a Língua Portuguesa (Ministério da Educação, Brasil, 3rd edition, 2018).
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 2.1 of
+#  the License, or (at your option) any later version.
+#
+#+language: pt
+#+type: literary
+#+contraction: no
+#+dots: 6
+#+direction: both
+
+include pt-pt-g1.utb
+
+# Grafia 10.1: 4-6 4-6 makes every letter of the word a capital; a hyphen or an apostrophe inside the word
+# does not end it ("GUARDA-CHUVA", "D'ÁGUA"); pt-pt-g1.utb ended it there ("GUARDA-chuva").
+capsmodechars -'
+
+# The rules below are for back-translation only (nofor). The Grafia (2018) is the measure; pt-pt-g1.utb
+# follows its 2002 edition and, in places, the Portuguese book. Pass 2 runs before the main translation:
+# #1 is 1 inside a number (from its number sign to a space, a letter k to z, the letter sign 5, a capital
+# sign or a hyphen), #9 marks an ordinal, #7 and #8 count parentheses and square brackets opened in the
+# simple form.
+
+# Grafia 15: an ordinal number is the number sign, the digits in the lower cells (1 is 2, 2 is 2-3 ... 0
+# is 3-5-6) and o or a, then s in the plural ("1º" 3-4-5-6 2 1-3-5, "7ª", "10ºs"). pt-pt-g1.utb read the
+# lower cells as punctuation (",º", "=1"). The number sign goes, each lower cell up to the o or a is its
+# digit.
+attribute brptlowdigit ⠂⠆⠒⠲⠢⠖⠶⠦⠔⠴
+nofor pass2 [@3456]%brptlowdigit.@135$s #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135~ #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@234 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@2 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@23 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@25 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@26 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@235 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@3 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@345 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@36 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@135@23456 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1$s #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1~ #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@234 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@2 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@23 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@25 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@26 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@235 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@3 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@345 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@36 #9=1?
+nofor pass2 [@3456]%brptlowdigit.@1@23456 #9=1?
+# A number sign and lower cells alone are the digits of an ordinal not yet ended: the keyboard reads
+# "1" while "1º" is being written, so the o that ends it is said as º.
+nofor pass2 [@3456]%brptlowdigit.~ #9=1?
+nofor pass2 #9=1[@2] @2cd
+nofor context @2cd "1"
+nofor pass2 #9=1[@23] @23cd
+nofor context @23cd "2"
+nofor pass2 #9=1[@25] @25cd
+nofor context @25cd "3"
+nofor pass2 #9=1[@256] @256cd
+nofor context @256cd "4"
+nofor pass2 #9=1[@26] @26cd
+nofor context @26cd "5"
+nofor pass2 #9=1[@235] @235cd
+nofor context @235cd "6"
+nofor pass2 #9=1[@2356] @2356cd
+nofor context @2356cd "7"
+nofor pass2 #9=1[@236] @236cd
+nofor context @236cd "8"
+nofor pass2 #9=1[@35] @35cd
+nofor context @35cd "9"
+nofor pass2 #9=1[@356] @356cd
+nofor context @356cd "0"
+nofor pass2 #9=1[@135] #9=0@135cd
+nofor context @135cd "º"
+nofor pass2 #9=1[@1] #9=0@1cd
+nofor context @1cd "ª"
+
+# Grafia 14: the point 3 separates the classes of a number and the digits go on without a number sign
+# ("10.000" 3-4-5-6 a j 3 j j j); pt-pt-g1.utb read them as letters ("10.jjj"). A number sign goes in
+# after the point, as in "5.2.1".
+nofor pass2 #1=1_1$D[@3]$D @3@3456
+
+# Grafia 22: 1-3-5 after a number and before another is "greater than" ("350>2y+10"); pt-pt-g1.utb read
+# it as the ordinal sign ("350º2y"). Grafia 16 d: after a number 1-3-5 is the letter o otherwise.
+nofor pass2 #1=1_1$D[@135]@3456 @135c
+nofor context @135c ">"
+nofor pass2 #1=1_1$D[@135] #1=0@135d
+nofor context @135d "o"
+
+# Grafia 24 and 25: after a number 1-2-5-6 is the minute, 1-2-5-6 1-2-5-6 the second and 6 2-3-6 the
+# inch ("40'", "57''", "50″"); pt-pt-g1.utb read ü and » there.
+nofor pass2 #1=1_1$D[@1256@1256] #1=0@1256c-1256c
+nofor pass2 #1=1_1$D[@1256] #1=0@1256c
+nofor context @1256c "'"
+nofor pass2 #1=1_1$D[@6@236] #1=0@236c
+nofor context @236c "″"
+
+# Grafia 35: 3 is also the apostrophe. The book's words with one are d' before a vowel at the start of a
+# word or after a hyphen ("d'água", "pau-d'arco", "d'alva", also "D'Ávila") and Sant' ("Sant'Ana");
+# pt-pt-g1.utb read the point. Elsewhere 3 between letters stays the point: an abbreviation ("s.f.",
+# "Ex.mo", "d.C.") and an address ("www.oncb.org.br", "d.silva").
+attribute brptvowel ⠁⠑⠊⠕⠥⠷⠫⠡⠜⠿⠣⠌⠬⠹⠪⠾
+nofor pass2 `@145[@3]%brptvowel @3c
+nofor pass2 _2$s@145[@3]%brptvowel @3c
+nofor pass2 _2@36@145[@3]%brptvowel @3c
+nofor pass2 _2@46@145[@3]%brptvowel @3c
+nofor pass2 `@145[@3]@46%brptvowel @3c
+nofor pass2 _2$s@145[@3]@46%brptvowel @3c
+nofor pass2 _2@36@145[@3]@46%brptvowel @3c
+nofor pass2 _2@46@145[@3]@46%brptvowel @3c
+nofor pass2 _4@234@1@1345@2345[@3]$l @3c
+nofor pass2 _4@234@1@1345@2345[@3]@46 @3c
+nofor context @3c "'"
+
+# Grafia 37.1: the simple parentheses 1-2-6 and 3-4-5 enclose a number ("(1809-1852)", "(5)"), a Roman
+# number or a letter in capitals ("(VI)", "(C)"), a measure ("(1 h 5 min)", "(32°C)"); the simple square
+# brackets 1-2-3-5-6 and 2-3-4-5-6 the same ("[25 cm]"). pt-pt-g1.utb read the opening one before a
+# number sign or a capital sign as ê or á, and the closing one after a letter as ã or ú. A closing one
+# after an opening one in the simple form is the parenthesis at the end of a word.
+nofor pass2 [@126]@3456 #7+@126c
+nofor pass2 [@126]@46 #7+@126c
+nofor context @126c "("
+nofor pass2 #7>0[@345]$s #7-@345c
+nofor pass2 #7>0[@345]~ #7-@345c
+nofor pass2 #7>0[@345]@2 #7-@345c
+nofor pass2 #7>0[@345]@23 #7-@345c
+nofor pass2 #7>0[@345]@25 #7-@345c
+nofor pass2 #7>0[@345]@3 #7-@345c
+nofor pass2 #7>0[@345]@23456 #7-@345c
+nofor context @345c ")"
+nofor pass2 [@12356]@3456 #8+@12356c
+nofor pass2 [@12356]@46 #8+@12356c
+nofor context @12356c "["
+nofor pass2 #8>0[@23456]$s #8-@23456c
+nofor pass2 #8>0[@23456]~ #8-@23456c
+nofor pass2 #8>0[@23456]@2 #8-@23456c
+nofor pass2 #8>0[@23456]@23 #8-@23456c
+nofor pass2 #8>0[@23456]@25 #8-@23456c
+nofor pass2 #8>0[@23456]@3 #8-@23456c
+nofor context @23456c "]"
+
+# Grafia 37.2: the compound parenthesis 1-2-6 3 opens inside a word too ("Estimado(a)", "amigo(s)");
+# pt-pt-g1.utb opened it only at the start of a word ("Estimadoê.a)").
+nofor pass2 _1$l[@126@3]$l @126d
+nofor context @126d "("
+
+# Grafia 38: 6 2-3-6 is the single quotation mark (‘ ’) and 5-6 2-3-6 the angle quotation mark (« »);
+# pt-pt-g1.utb read them as » and ’. The one at the start of a word opens.
+nofor pass2 _1$s[@6@236] @236d
+nofor pass2 `[@6@236] @236d
+nofor context @236d "‘"
+nofor pass2 [@6@236] @236e
+nofor context @236e "’"
+nofor pass2 _1$s[@56@236] @56c
+nofor pass2 `[@56@236] @56c
+nofor context @56c "«"
+nofor pass2 [@56@236] @56d
+nofor context @56d "»"
+
+# Grafia 41: 1-2-3-4-6 alone as a word, or before a capital sign, is the ampersand ("Alves & Cia.",
+# "C&A"); in a word it stays ç.
+nofor pass2 [@12346]@46 @12346c
+nofor pass2 _1$s[@12346]$s @12346c
+nofor pass2 `[@12346]~ @12346c
+nofor pass2 `[@12346]$s @12346c
+nofor pass2 _1$s[@12346]~ @12346c
+nofor context @12346c "&"
+
+# Grafia 43: 4-6 2-3-6 is "versus" ("Barcelona × Real Madri", "2×2"); pt-pt-g1.utb read a quotation mark.
+nofor pass2 [@46@236] @46c
+nofor context @46c "×"
+
+# Grafia 44: the arrows 2-5 1-3-5 (→), 2-4-6 2-5 (←) and 2-4-6 2-5 1-3-5 (↔) stand alone as a word.
+nofor pass2 _1$s[@246@25@135]$s @246c
+nofor pass2 _1$s[@246@25@135]~ @246c
+nofor pass2 `[@246@25@135]$s @246c
+nofor pass2 `[@246@25@135]~ @246c
+nofor context @246c "↔"
+nofor pass2 _1$s[@25@135]$s @25c
+nofor pass2 _1$s[@25@135]~ @25c
+nofor pass2 `[@25@135]$s @25c
+nofor pass2 `[@25@135]~ @25c
+nofor context @25c "→"
+nofor pass2 _1$s[@246@25]$s @246d
+nofor pass2 _1$s[@246@25]~ @246d
+nofor pass2 `[@246@25]$s @246d
+nofor pass2 `[@246@25]~ @246d
+nofor context @246d "←"
+
+# Grafia 40, 46, 47: the circle 2-4-6 1-3-5 and the square 4-5-6 1-3-4-5-6 begin an item (●, ■); the
+# star 4-6 2-4-6 and the Latin cross 2-4-5-6 2 come before a date (★1809, †1852).
+nofor pass2 `[@246@135]$s @135e
+nofor pass2 `[@246@135]~ @135e
+nofor context @135e "●"
+nofor pass2 `[@456@13456]$s @13456c
+nofor pass2 `[@456@13456]~ @13456c
+nofor context @13456c "■"
+nofor pass2 [@46@246]@3456 @246e
+nofor context @246e "★"
+nofor pass2 [@2456@2]@3456 @2456c
+nofor context @2456c "†"
+
+# Grafia 18.2: 4 1-3-4-5-6 before a number is the yen sign (¥80); pt-pt-g1.utb read the Greek ψ.
+nofor pass2 [@4@13456]@3456 @13456d
+nofor context @13456d "¥"
+
+# Grafia 20: 2-3-4 2-3-4 before a number is the section sign ("§1º"); the ordinal rules take that number
+# sign, so pt-pt-g1.utb's rule for it no longer saw it.
+nofor pass2 [@234@234]@3456 @234c
+nofor context @234c "§"
+
+# Grafia 22: 2-3-5 before a number is the plus sign ("2y+10"); pt-pt-g1.utb read ! after a letter.
+nofor pass2 [@235]@3456 @235c
+nofor context @235c "+"
+
+# Grafia 37.2: the compound square bracket 1-2-3-5-6 3 opens a word ("[Livros acessíveis]"); pt-pt-g1.utb
+# read á and the point before a capital sign.
+nofor pass2 _1$s[@12356@3] @12356d
+nofor pass2 `[@12356@3] @12356d
+nofor context @12356d "["
+
+# Grafia 39: 3-6 3-6 is the dash (travessão, "– Vamos"); pt-pt-g1.utb read two hyphens.
+# The number state (#1) the rules above read: a number sign begins it; a space, the letter sign 5, a
+# capital sign, a hyphen or a letter k to z ends it. These rules come last, so a rule above that begins
+# at one of these cells comes first (the dash, the star 4-6 2-4-6, versus 4-6 2-3-6).
+nofor pass2 [@36@36] #1=0@36e
+nofor context @36e "–"
+nofor pass2 [@3456] #1=1*
+nofor pass2 [$s] #1=0*
+nofor pass2 [@5] #1=0*
+nofor pass2 [@46] #1=0*
+nofor pass2 [@36] #1=0*
+attribute brptnodigitletter klmnopqrstuvwxyz
+nofor pass2 [%brptnodigitletter] #1=0*
