@@ -1,0 +1,46 @@
+# Güven Braille Klavye, 19 December 2026 (issue 184, K-212): Serbian uncontracted, Cyrillic script.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
+# The parts of Liblouis sr-g1.ctb (Peter Engström, Monk Jeremiah, Aleksandar Sredojevic; LGPL 3 or
+# later) in another order: the Cyrillic letters come before the Latin ones, so a cell the two
+# alphabets share reads back as the Cyrillic letter (1-2-6 љ, not lj; 1-2-4-5-6 џ, not dž). The Latin
+# letters stay for the cells Cyrillic has no letter for (q, w, x, y); the lj, nj and dž rules of
+# sr-g1.ctb are left out, Cyrillic has one letter for each. The back-translation rules for typed
+# braille are below and in sr-g1-guven-common.cti; Liblouis reads the first rule it has for a cell,
+# so these come before the includes.
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 3 of
+#  the License, or (at your option) any later version.
+#
+#+language: sr
+#+language: sr-Cyrl
+#+type: literary
+#+dots: 6
+#+contraction: no
+#+direction: both
+
+# sr-common.cti writes > as 1-3-5 2, which is also o and a comma: inside or at the end of a word it
+# is "о," ("то,", "добро,"); a > standing alone stays.
+nofor midendword \x043E, 135-2
+
+include sr-g1-guven-common.cti
+
+# sr-common.cti writes eight words in Latin letters with n and j, or d and ž, apart (not nj, dž); as
+# "word" rules they come before the letters, so these words typed in Cyrillic came back in Latin
+# ("танјуг" as "tanjug"). Here they are in Cyrillic.
+nofor word инјекц 24-1345-245-15-13-14
+nofor word инјект 24-1345-245-15-13-2345
+nofor word конјунк 13-135-1345-245-136-1345-13
+nofor word конјуг 13-135-1345-245-136-1245
+nofor word наджив 1345-1-145-2346-24-1236
+nofor word оджив 135-145-2346-24-1236
+nofor word предживот 1234-1235-15-145-2346-24-1236-135-2345
+nofor word танјуг 2345-1-1345-245-136-1245
+
+space \x00a0 a
+include spaces.uti
+include sr-cyrletters.cti
+include sr-latletters.cti
+include sr-common.cti
+include braille-patterns.cti
+midendnumericmodechars -+

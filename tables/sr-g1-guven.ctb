@@ -1,0 +1,24 @@
+# Güven Braille Klavye, 18 December 2026 (issue 184, K-212): Serbian uncontracted, Latin script.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
+# Liblouis sr-g1.ctb (Peter Engström, Monk Jeremiah, Aleksandar Sredojevic; LGPL 3 or later) as it
+# is, plus the back-translation rules for typed braille below and in sr-g1-guven-common.cti. Liblouis
+# reads the first rule it has for a cell, so these come before the include.
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 3 of
+#  the License, or (at your option) any later version.
+#
+#+language: sr
+#+language: sr-Latn
+#+type: literary
+#+dots: 6
+#+contraction: no
+#+direction: both
+
+# sr-common.cti writes > as 1-3-5 2, which is also o and a comma: inside or at the end of a word it
+# is "o," ("to,", "dobro,"); a > standing alone stays.
+nofor midendword o, 135-2
+
+include sr-g1-guven-common.cti
+include sr-g1.ctb
+midendnumericmodechars -+

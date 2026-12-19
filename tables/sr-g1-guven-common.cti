@@ -1,0 +1,40 @@
+# Güven Braille Klavye, 19 December 2026 (issue 184, K-212): back-translation rules for typed
+# Serbian uncontracted braille, shared by sr-g1-guven.ctb (Latin script) and sr-g1-cyrl-guven.ctb
+# (Cyrillic script). Each of them includes this file before Liblouis's Serbian tables, because
+# Liblouis reads the first rule it has for a cell, and declares "midendnumericmodechars -+" at its
+# end, once the characters are defined.
+# Copyright (C) 2026 Semih Güven (Güven Apps)
+#
+#  This file is free software: you can redistribute it and/or modify it under the terms of the GNU
+#  Lesser General Public License as published by the Free Software Foundation, either version 3 of
+#  the License, or (at your option) any later version.
+
+# ( and ) share 2-3-5-6 (World Braille Usage 2013, Serbia): ) after a letter or a number, and after
+# the punctuation that ends a sentence or a quotation ("(da?)"); alone or at the start it is (, and
+# two alone are "()", two at the end of a word "))".
+nofor midendword \x0029 2356
+nofor endnum \x0029 2356
+nofor midnum \x0029 2356
+nofor always ?) 26-2356
+nofor always .) 256-2356
+nofor always !) 235-2356
+nofor always \x201C) 356-2356
+nofor word () 2356-2356
+nofor endword )) 2356-2356
+nofor endnum +) 235-2356
+
+# Quotation marks 2-3-6 ... 3-5-6 (World Braille Usage 2013, Serbia), written „ and “ in Serbian.
+# sr-common.cti reads 2-3-6 at the start of a word back as two grave accents ("``"), which its own
+# prepunc rule keeps ahead of any other, and 3-5-6 as ”. The correct pass makes "``" „, so two
+# grave accents typed one after the other are „ as well.
+nofor correct "``" "\x201E"
+nofor punctuation \x201C 356
+
+# sr-common.cti defines the soft hyphen (U+00AD) before the hyphen as the 3-6 between digits, and
+# back-translation ends a number after any character not marked as numeric, so "1-2", which
+# Liblouis writes 3-4-5-6 a 3-6 b, came back as a soft hyphen and the letter b, and "1+2" as "1+b".
+# 3-6 there is the hyphen and a number goes on after the hyphen and the plus sign, as in bg.utb (the
+# class is declared at the end of each table, once both are defined). 2-3-5 after a number is the plus
+# sign, not the exclamation mark ("18+"; "2026!" cannot be written), as in bg-guven.utb (K-210).
+nofor midnum - 36
+nofor endnum + 235
